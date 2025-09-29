@@ -2,14 +2,15 @@
   "name": "lab-app",
   "version": "1.0.0",
   "description": "",
-  "main": "webpack.config.js",
+  "main": "webpack.config.cjs",
   "scripts": {
     "build": "webpack",
     "start": "webpack serve --open",
     "deploy": "gh-pages -d dist",
     "format": "prettier --write .",
     "lint": "eslint . --ext .ts",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "test": "mocha -r ts-node/register tests/**/*.test.ts"
   },
   "repository": {
     "type": "git",
@@ -17,8 +18,11 @@
   },
   "private": true,
   "devDependencies": {
+    "@types/chai": "^5.2.2",
+    "@types/mocha": "^10.0.10",
     "@typescript-eslint/eslint-plugin": "^8.44.1",
     "@typescript-eslint/parser": "^8.44.1",
+    "chai": "^6.2.0",
     "css-loader": "^7.1.2",
     "eslint": "^9.36.0",
     "eslint-config-prettier": "^10.1.8",
@@ -26,11 +30,13 @@
     "gh-pages": "^6.3.0",
     "husky": "^9.1.7",
     "mini-css-extract-plugin": "^2.9.4",
+    "mocha": "^11.7.2",
     "prettier": "^3.6.2",
     "sass": "^1.92.1",
     "sass-loader": "^16.0.5",
     "style-loader": "^4.0.0",
     "ts-loader": "^9.5.4",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.2",
     "webpack": "^5.101.3",
     "webpack-cli": "^5.1.4",
