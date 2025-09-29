@@ -1,29 +1,29 @@
 export class IStorage {
-    private storage: Storage;
+  private storage: Storage;
 
-    constructor() {
-        this.storage = window.localStorage;
-    }
+  constructor() {
+    this.storage = window.localStorage;
+  }
 
-    public set<T>(key: string, value: T): void {
-        const json = JSON.stringify(value);
-        this.storage.setItem(key, json);
-    }
+  public set<T>(key: string, value: T): void {
+    const json = JSON.stringify(value);
+    this.storage.setItem(key, json);
+  }
 
-    public get<T>(key: string): T | null {
-        const data = this.storage.getItem(key);
-        return data ? JSON.parse(data) as T : null;
-    }
+  public get<T>(key: string): T | null {
+    const data = this.storage.getItem(key);
+    return data ? (JSON.parse(data) as T) : null;
+  }
 
-    public remove(key: string): void {
-        this.storage.removeItem(key);
-    }
+  public remove(key: string): void {
+    this.storage.removeItem(key);
+  }
 
-    public clear(): void {
-        this.storage.clear();
-    }
+  public clear(): void {
+    this.storage.clear();
+  }
 
-    public has(key: string): boolean {
-        return this.storage.getItem(key) !== null;
-    }
+  public has(key: string): boolean {
+    return this.storage.getItem(key) !== null;
+  }
 }
